@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "golf-analyzer"
+version = "0.1.0"
+description = "Golf swing video analyzer using MediaPipe Pose and OpenCV"
+requires-python = ">=3.9"
+dependencies = [
+    "opencv-python-headless>=4.8",
+    "mediapipe>=0.10,<1.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+viz = [
+    "streamlit>=1.30",
+]
+
+[project.scripts]
+golf-analyzer = "golf_analyzer.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=golf_analyzer --cov-report=term-missing"

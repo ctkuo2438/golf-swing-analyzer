@@ -1,0 +1,9 @@
+output/
+__pycache__/
+*.egg-info/
+.coverage
+.vscode/
+.DS_Store
+*.mp4
+CLAUDE.md
+models/
